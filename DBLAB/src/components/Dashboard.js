@@ -3,6 +3,7 @@ import { JOBS_DATA, RECRUITERS, CANDIDATES, MESSAGES } from '../data';
 import { toast } from './Toast';
 import ApplyModal from './ApplyModal';
 import jobBoxIcon from '../assets/brand/jobbox-icon.jpg';
+import welcomeBackImage from '../assets/dashboard/welcome-back.webp';
 
 const DASHBOARD_ICONS = {
   home: (
@@ -213,10 +214,17 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
           {/* HOME */}
           {section === 'home' && (
             <div>
-              <div className="welcome-banner">
-                <h2>Welcome back, {user.fname}! 👋</h2>
-                <p>You have {applications.length} active applications. Keep applying to increase your chances!</p>
-                <div className="welcome-deco">💼</div>
+              <div
+                className="welcome-banner"
+                style={{
+                  backgroundImage: `linear-gradient(90deg, rgba(7, 28, 56, .84) 0%, rgba(10, 101, 204, .54) 58%, rgba(10, 101, 204, .16) 100%), url(${welcomeBackImage})`,
+                }}
+              >
+                <div className="welcome-banner-content">
+                  <div className="welcome-slide-bar" aria-hidden="true" />
+                  <h2>Welcome back, {user.fname}!</h2>
+                  <p>You have {applications.length} active applications. Keep applying to increase your chances!</p>
+                </div>
               </div>
               <div className="dash-stats-row">
                 <div className="dash-stat-card"><h4>Total Applied</h4><div className="num">{applications.length}</div><div className="change">↑ {applications.length} total applied</div></div>
@@ -230,7 +238,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
                     <div className="recent-apps-list">
                       {applications.slice(-5).reverse().map((a, i) => (
                         <div key={i} className="recent-app-item">
-                          <div className="recent-app-logo" style={{ background: a.color || '#6454F0' }}>{(a.company || 'C')[0]}</div>
+                          <div className="recent-app-logo" style={{ background: a.color || '#0A65CC' }}>{(a.company || 'C')[0]}</div>
                           <div className="recent-app-info"><h4>{a.title}</h4><p>{a.company} · {a.appliedAt}</p></div>
                           <span className={`app-status ${a.status?.toLowerCase()}`}>{a.status}</span>
                         </div>
@@ -315,7 +323,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
                         </div>
                       ) : (
                         <div className="jjc-header">
-                          <div className="jjc-logo" style={{ background: j.color || '#6454F0' }}>{(j.company || 'C')[0]}</div>
+                          <div className="jjc-logo" style={{ background: j.color || '#0A65CC' }}>{(j.company || 'C')[0]}</div>
                           <div className="jjc-bookmark saved" onClick={() => { onRemoveSaved(j.id); toast(`"${j.title}" removed from saved.`, 'info'); }}>🔖</div>
                         </div>
                       )}
@@ -619,8 +627,8 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
               </ul>
             </div>
             <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
-              <button onClick={() => { setSelectedJob(null); setApplyJob(selectedJob); }} style={{ flex: 1, padding: 12, background: '#6454F0', color: '#fff', border: 'none', borderRadius: 8, fontFamily: 'Mulish', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>Apply Now →</button>
-              <button onClick={() => { onSaveJob(selectedJob); setSelectedJob(null); }} style={{ padding: '12px 20px', border: '1.5px solid #6454F0', background: 'transparent', color: '#6454F0', borderRadius: 8, fontFamily: 'Mulish', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>💾 Save Job</button>
+              <button onClick={() => { setSelectedJob(null); setApplyJob(selectedJob); }} style={{ flex: 1, padding: 12, background: '#0A65CC', color: '#fff', border: 'none', borderRadius: 8, fontFamily: 'Mulish', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>Apply Now →</button>
+              <button onClick={() => { onSaveJob(selectedJob); setSelectedJob(null); }} style={{ padding: '12px 20px', border: '1.5px solid #0A65CC', background: 'transparent', color: '#0A65CC', borderRadius: 8, fontFamily: 'Mulish', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>💾 Save Job</button>
             </div>
           </div>
         </div>

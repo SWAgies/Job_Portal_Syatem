@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.254f0d00.css",
-    "main.js": "/static/js/main.8d027d1c.js",
+    "main.css": "/static/css/main.522955ea.css",
+    "main.js": "/static/js/main.c533e9dd.js",
     "static/media/management.gif": "/static/media/management.df9d06462f238f94fdb8.gif",
     "static/media/full-stack-developer.jpg": "/static/media/full-stack-developer.f6a26b0a951f02f65161.jpg",
     "static/media/ui-ux-designer.jpg": "/static/media/ui-ux-designer.874b92e3c910d03ec3ac.jpg",
@@ -12,6 +12,7 @@
     "static/media/marketing-sales.jpg": "/static/media/marketing-sales.8d5f9c78f8bb37652328.jpg",
     "static/media/system-engineer.jpg": "/static/media/system-engineer.26d9e4ebf2171aa70b71.jpg",
     "static/media/retail-product.jpg": "/static/media/retail-product.352e93bfac3d4ed06b50.jpg",
+    "static/media/welcome-back.webp": "/static/media/welcome-back.767d2394a074032098b4.webp",
     "static/media/engineering.jpg": "/static/media/engineering.59e694afea4e365de9d1.jpg",
     "static/media/content-strategist.avif": "/static/media/content-strategist.eb78b1c1c7145bf41f47.avif",
     "static/media/communication-1.webp": "/static/media/communication-1.b092bc4cd0a761a6314f.webp",
@@ -23,11 +24,11 @@
     "static/media/hr-business-partner.webp": "/static/media/hr-business-partner.864e73ed88c7bc84bb0d.webp",
     "static/media/software.webp": "/static/media/software.1f7d4c5ecf81b135d23c.webp",
     "index.html": "/index.html",
-    "main.254f0d00.css.map": "/static/css/main.254f0d00.css.map",
-    "main.8d027d1c.js.map": "/static/js/main.8d027d1c.js.map"
+    "main.522955ea.css.map": "/static/css/main.522955ea.css.map",
+    "main.c533e9dd.js.map": "/static/js/main.c533e9dd.js.map"
   },
   "entrypoints": [
-    "static/css/main.254f0d00.css",
-    "static/js/main.8d027d1c.js"
+    "static/css/main.522955ea.css",
+    "static/js/main.c533e9dd.js"
   ]
 }
