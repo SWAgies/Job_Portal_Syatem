@@ -441,9 +441,16 @@ body { font-family: 'Mulish', sans-serif; background: #f5f5f5; color: #1a1a2e; }
 /* ====== SETTINGS ====== */
 .settings-grid { display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
 .settings-nav { background: #fff; border-radius: 12px; border: 1px solid var(--dash-line); padding: 8px; height: fit-content; box-shadow: 0 8px 22px rgba(15,23,42,.035); }
-.settings-nav-item { padding: 11px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #474C54; cursor: pointer; transition: all .15s; margin-bottom: 2px; }
-.settings-nav-item:hover { background: #F7F8FC; }
-.settings-nav-item.active { background: var(--dash-primary-soft); color: var(--dash-primary); font-weight: 800; }
+.settings-nav-item { padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--dash-muted); cursor: pointer; transition: all .15s; margin-bottom: 3px; display: flex; align-items: center; gap: 10px; }
+.settings-nav-item:hover { background: #F3F7FC; color: var(--dash-primary); }
+.settings-nav-item.active { background: var(--dash-primary-soft); color: var(--dash-primary); font-weight: 800; box-shadow: inset 3px 0 0 var(--dash-primary); }
+.settings-nav-item.danger { color: #8A4B4B; }
+.settings-nav-item.danger:hover { background: #FFF7F7; color: #B42318; }
+.settings-nav-item.danger.active { background: #FFF1F1; color: #B42318; box-shadow: inset 3px 0 0 #B42318; }
+.settings-nav-icon-box { width: 30px; height: 30px; border-radius: 8px; background: #F8FAFC; border: 1px solid var(--dash-line); color: currentColor; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .15s; }
+.settings-nav-icon { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.settings-nav-item:hover .settings-nav-icon-box, .settings-nav-item.active .settings-nav-icon-box { background: #fff; border-color: rgba(10,101,204,.22); box-shadow: 0 6px 14px rgba(10,101,204,.08); }
+.settings-nav-item.danger:hover .settings-nav-icon-box, .settings-nav-item.danger.active .settings-nav-icon-box { background: #fff; border-color: rgba(180,35,24,.22); box-shadow: 0 6px 14px rgba(180,35,24,.08); }
 .settings-panel { background: #fff; border-radius: 12px; border: 1px solid var(--dash-line); padding: 24px; box-shadow: 0 8px 22px rgba(15,23,42,.035); }
 .settings-panel-section { display: none; }
 .settings-panel-section.active { display: block; }
@@ -464,6 +471,20 @@ body { font-family: 'Mulish', sans-serif; background: #f5f5f5; color: #1a1a2e; }
 .toggle-switch.on { background: var(--dash-primary); }
 .toggle-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; }
 .toggle-switch.on::after { left: 23px; }
+.settings-danger-title { color: #7A271A !important; }
+.danger-action-card { border-radius: 10px; padding: 20px; border: 1px solid; box-shadow: inset 0 1px 0 rgba(255,255,255,.72); }
+.danger-action-card + .danger-action-card { margin-top: 16px; }
+.danger-delete-card { background: linear-gradient(180deg,#FFF8F8 0%,#fff 100%); border-color: #F2C7C7; }
+.danger-signout-card { background: linear-gradient(180deg,#FFFBF5 0%,#fff 100%); border-color: #F1D3A7; }
+.danger-action-card h4 { font-family: 'Jost', sans-serif; font-size: 15px; color: #7A271A; margin-bottom: 6px; }
+.danger-signout-card h4 { color: #92400E; }
+.danger-action-card p { font-size: 13px; color: #667085; line-height: 1.6; margin-bottom: 14px; }
+.danger-action-btn { padding: 10px 20px; color: #fff; border: none; border-radius: 8px; font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .16s, box-shadow .16s, transform .16s; }
+.danger-action-btn:hover { transform: translateY(-1px); }
+.danger-delete-btn { background: #B42318; box-shadow: 0 8px 18px rgba(180,35,24,.16); }
+.danger-delete-btn:hover { background: #912018; box-shadow: 0 10px 22px rgba(180,35,24,.2); }
+.danger-signout-btn { background: #B45309; box-shadow: 0 8px 18px rgba(180,83,9,.14); }
+.danger-signout-btn:hover { background: #92400E; box-shadow: 0 10px 22px rgba(180,83,9,.18); }
 
 /* ====== DASHBOARD JOB MODAL ====== */
 .djm-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 300; align-items: center; justify-content: center; }

@@ -84,6 +84,57 @@ function DashboardIcon({ name }) {
   );
 }
 
+const SETTINGS_ICONS = {
+  profile: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+    </>
+  ),
+  account: (
+    <>
+      <rect x="6" y="10" width="12" height="10" rx="2" />
+      <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" />
+      <path d="M12 14v2" />
+    </>
+  ),
+  notifications: (
+    <>
+      <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7" />
+      <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+    </>
+  ),
+  privacy: (
+    <>
+      <path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  danger: (
+    <>
+      <path d="M12 3 2.8 20h18.4L12 3Z" />
+      <path d="M12 9v5" />
+      <path d="M12 17h.01" />
+    </>
+  ),
+};
+
+function SettingsIcon({ name }) {
+  return (
+    <svg className="settings-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+      {SETTINGS_ICONS[name]}
+    </svg>
+  );
+}
+
+const SETTINGS_NAV_ITEMS = [
+  { key: 'profile', icon: 'profile', label: 'Profile' },
+  { key: 'account', icon: 'account', label: 'Account' },
+  { key: 'notifications', icon: 'notifications', label: 'Notifications' },
+  { key: 'privacy', icon: 'privacy', label: 'Privacy' },
+  { key: 'danger', icon: 'danger', label: 'Danger Zone' },
+];
+
 export default function Dashboard({ user, onSignOut, onApply, savedJobs, applications, onSaveJob, onRemoveSaved }) {
   const [section, setSection] = useState('home');
   const [topSearch, setTopSearch] = useState('');
@@ -522,8 +573,11 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
               <h3 style={{ fontFamily: 'Jost', fontSize: 18, fontWeight: 700, color: '#18191C', marginBottom: 20 }}>Settings</h3>
               <div className="settings-grid">
                 <div className="settings-nav">
-                  {[['profile', '👤 Profile'], ['account', '🔐 Account'], ['notifications', '🔔 Notifications'], ['privacy', '🛡️ Privacy'], ['danger', '⚠️ Danger Zone']].map(([k, l]) => (
-                    <div key={k} className={`settings-nav-item${settingsPanel === k ? ' active' : ''}`} onClick={() => setSettingsPanel(k)}>{l}</div>
+                  {SETTINGS_NAV_ITEMS.map(item => (
+                    <div key={item.key} className={`settings-nav-item${settingsPanel === item.key ? ' active' : ''}${item.key === 'danger' ? ' danger' : ''}`} onClick={() => setSettingsPanel(item.key)}>
+                      <span className="settings-nav-icon-box"><SettingsIcon name={item.icon} /></span>
+                      <span>{item.label}</span>
+                    </div>
                   ))}
                 </div>
                 <div className="settings-panel">
@@ -581,16 +635,16 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
                   )}
                   {settingsPanel === 'danger' && (
                     <div className="settings-panel-section active">
-                      <h3>Danger Zone</h3>
-                      <div style={{ background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: 10, padding: 20, marginBottom: 16 }}>
-                        <h4 style={{ fontFamily: 'Jost', fontSize: 15, color: '#dc2626', marginBottom: 6 }}>Delete Account</h4>
-                        <p style={{ fontSize: 13, color: '#767F8C', marginBottom: 14 }}>Once you delete your account, there is no going back. All your data will be permanently erased.</p>
-                        <button onClick={() => toast('Account deletion requires email confirmation. Check your inbox.', 'error')} style={{ padding: '10px 20px', background: '#dc2626', color: '#fff', border: 'none', borderRadius: 8, fontFamily: 'Mulish', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Delete My Account</button>
+                      <h3 className="settings-danger-title">Danger Zone</h3>
+                      <div className="danger-action-card danger-delete-card">
+                        <h4>Delete Account</h4>
+                        <p>Once you delete your account, there is no going back. All your data will be permanently erased.</p>
+                        <button className="danger-action-btn danger-delete-btn" onClick={() => toast('Account deletion requires email confirmation. Check your inbox.', 'error')}>Delete My Account</button>
                       </div>
-                      <div style={{ background: '#FFF7ED', border: '1px solid #FCD34D', borderRadius: 10, padding: 20 }}>
-                        <h4 style={{ fontFamily: 'Jost', fontSize: 15, color: '#D97706', marginBottom: 6 }}>Sign Out Everywhere</h4>
-                        <p style={{ fontSize: 13, color: '#767F8C', marginBottom: 14 }}>This will sign you out from all devices.</p>
-                        <button onClick={onSignOut} style={{ padding: '10px 20px', background: '#D97706', color: '#fff', border: 'none', borderRadius: 8, fontFamily: 'Mulish', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Sign Out All Devices</button>
+                      <div className="danger-action-card danger-signout-card">
+                        <h4>Sign Out Everywhere</h4>
+                        <p>This will sign you out from all devices.</p>
+                        <button className="danger-action-btn danger-signout-btn" onClick={onSignOut}>Sign Out All Devices</button>
                       </div>
                     </div>
                   )}
