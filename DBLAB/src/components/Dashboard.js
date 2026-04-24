@@ -4,6 +4,85 @@ import { toast } from './Toast';
 import ApplyModal from './ApplyModal';
 import jobBoxIcon from '../assets/brand/jobbox-icon.jpg';
 
+const DASHBOARD_ICONS = {
+  home: (
+    <>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 10v10h14V10" />
+      <path d="M9 20v-6h6v6" />
+    </>
+  ),
+  find: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
+  saved: <path d="M6 4h12v17l-6-3.5L6 21V4Z" />,
+  applications: (
+    <>
+      <rect x="6" y="4" width="12" height="17" rx="2" />
+      <path d="M9 10h6" />
+      <path d="M9 14h6" />
+      <path d="M9 18h4" />
+    </>
+  ),
+  messages: (
+    <>
+      <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+      <path d="M8 9h8" />
+      <path d="M8 13h5" />
+    </>
+  ),
+  recruiters: (
+    <>
+      <rect x="4" y="7" width="16" height="12" rx="2" />
+      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+      <path d="M4 12h16" />
+    </>
+  ),
+  candidates: (
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M15.5 16.5A4.5 4.5 0 0 1 21 20" />
+    </>
+  ),
+  blog: (
+    <>
+      <path d="M6 3h9l3 3v15H6V3Z" />
+      <path d="M14 3v4h4" />
+      <path d="M9 11h6" />
+      <path d="M9 15h6" />
+      <path d="M9 19h3" />
+    </>
+  ),
+  news: (
+    <>
+      <rect x="4" y="5" width="16" height="14" rx="2" />
+      <path d="M8 9h4" />
+      <path d="M8 13h8" />
+      <path d="M8 17h5" />
+      <path d="M15 9h1" />
+    </>
+  ),
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 3.5-.2-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V22h-4v-.3a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.2.1-2-3.5.1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-3.5.2.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V2h4v.3a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.2-.1 2 3.5-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.5v4h-.5a1.7 1.7 0 0 0-1.6 1.1Z" />
+    </>
+  ),
+};
+
+function DashboardIcon({ name }) {
+  return (
+    <svg className="dashboard-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+      {DASHBOARD_ICONS[name]}
+    </svg>
+  );
+}
+
 export default function Dashboard({ user, onSignOut, onApply, savedJobs, applications, onSaveJob, onRemoveSaved }) {
   const [section, setSection] = useState('home');
   const [topSearch, setTopSearch] = useState('');
@@ -66,16 +145,16 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
   }
 
   const NAV_ITEMS = [
-    { key: 'home', icon: '🏠', label: 'Home' },
-    { key: 'find', icon: '🔍', label: 'Find a Job' },
-    { key: 'saved', icon: '💾', label: 'Saved Jobs', badge: savedJobs.length },
-    { key: 'applications', icon: '📋', label: 'Applications', badge: applications.length },
-    { key: 'messages', icon: '💬', label: 'Messages', badge: 3 },
-    { key: 'recruiters', icon: '👔', label: 'Recruiters' },
-    { key: 'candidates', icon: '👤', label: 'Candidates' },
-    { key: 'blog', icon: '📰', label: 'Blog' },
-    { key: 'news', icon: '📡', label: 'News' },
-    { key: 'settings', icon: '⚙️', label: 'Settings' },
+    { key: 'home', icon: 'home', label: 'Home' },
+    { key: 'find', icon: 'find', label: 'Find a Job' },
+    { key: 'saved', icon: 'saved', label: 'Saved Jobs', badge: savedJobs.length },
+    { key: 'applications', icon: 'applications', label: 'Applications', badge: applications.length },
+    { key: 'messages', icon: 'messages', label: 'Messages', badge: 3 },
+    { key: 'recruiters', icon: 'recruiters', label: 'Recruiters' },
+    { key: 'candidates', icon: 'candidates', label: 'Candidates' },
+    { key: 'blog', icon: 'blog', label: 'Blog' },
+    { key: 'news', icon: 'news', label: 'News' },
+    { key: 'settings', icon: 'settings', label: 'Settings' },
   ];
 
   return (
@@ -90,7 +169,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
         <nav className="jobie-nav">
           {NAV_ITEMS.map(item => (
             <div key={item.key} className={`jobie-nav-item${section === item.key ? ' active' : ''}`} onClick={() => setSection(item.key)}>
-              <span className="ni">{item.icon}</span>
+              <span className="ni"><DashboardIcon name={item.icon} /></span>
               {item.label}
               {item.badge !== undefined && <span className="jobie-nav-badge">{item.badge}</span>}
             </div>

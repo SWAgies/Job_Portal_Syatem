@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.0dc5430b.css",
-    "main.js": "/static/js/main.40f6221d.js",
+    "main.css": "/static/css/main.254f0d00.css",
+    "main.js": "/static/js/main.8d027d1c.js",
     "static/media/management.gif": "/static/media/management.df9d06462f238f94fdb8.gif",
     "static/media/full-stack-developer.jpg": "/static/media/full-stack-developer.f6a26b0a951f02f65161.jpg",
     "static/media/ui-ux-designer.jpg": "/static/media/ui-ux-designer.874b92e3c910d03ec3ac.jpg",
@@ -23,11 +23,11 @@
     "static/media/hr-business-partner.webp": "/static/media/hr-business-partner.864e73ed88c7bc84bb0d.webp",
     "static/media/software.webp": "/static/media/software.1f7d4c5ecf81b135d23c.webp",
     "index.html": "/index.html",
-    "main.0dc5430b.css.map": "/static/css/main.0dc5430b.css.map",
-    "main.40f6221d.js.map": "/static/js/main.40f6221d.js.map"
+    "main.254f0d00.css.map": "/static/css/main.254f0d00.css.map",
+    "main.8d027d1c.js.map": "/static/js/main.8d027d1c.js.map"
   },
   "entrypoints": [
-    "static/css/main.0dc5430b.css",
-    "static/js/main.40f6221d.js"
+    "static/css/main.254f0d00.css",
+    "static/js/main.8d027d1c.js"
   ]
 }

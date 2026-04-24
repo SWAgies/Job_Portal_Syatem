@@ -275,7 +275,8 @@ body { font-family: 'Mulish', sans-serif; background: #f5f5f5; color: #1a1a2e; }
 .jobie-nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 10px; color: rgba(255,255,255,.65); font-size: 14px; font-weight: 600; cursor: pointer; transition: all .18s; margin-bottom: 2px; text-decoration: none; }
 .jobie-nav-item:hover { background: rgba(255,255,255,.12); color: #fff; }
 .jobie-nav-item.active { background: #fff; color: #6454F0; }
-.jobie-nav-item .ni { font-size: 18px; width: 20px; text-align: center; }
+.jobie-nav-item .ni { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dashboard-nav-icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .jobie-nav-badge { margin-left: auto; background: rgba(255,255,255,.25); color: #fff; border-radius: 10px; font-size: 10px; font-weight: 700; padding: 2px 7px; }
 .jobie-nav-item.active .jobie-nav-badge { background: #6454F0; color: #fff; }
 .jobie-sidebar-footer { padding: 16px 20px; }
