@@ -17,18 +17,18 @@ import systemEngineerImage from './assets/job-of-day/system-engineer.jpg';
 import uiUxDesignerImage from './assets/job-of-day/ui-ux-designer.jpg';
 
 export const JOBS_DATA = [
-  { id: 1, title: 'Lead Quality Control QA', company: 'Ashford', location: 'France', type: 'Full-Time', salary: '$500/hr', tags: ['App', 'Figma', 'Java'], color: '#EF4444', category: 'software', remote: false },
-  { id: 2, title: 'React Native Web Developer', company: 'Percepta', location: 'Germany', type: 'Full-Time', salary: '$800/hr', tags: ['React', 'Node.js', 'Figma'], color: '#3B82F6', category: 'software', remote: false },
-  { id: 3, title: 'Senior System Engineer', company: 'Tesla', location: 'Denmark', type: 'Temporary', salary: '$600/hr', tags: ['AWS', 'Docker', 'Linux'], color: '#E31937', category: 'software', remote: false },
-  { id: 4, title: 'Full Stack Engineer', company: 'Bing Search', location: 'New York, USA', type: 'Internship', salary: '$800/hr', tags: ['Figma', 'Python', 'SQL'], color: '#8B5CF6', category: 'software', remote: false },
-  { id: 5, title: 'UI/UX Designer Fulltime', company: 'Exela Movers', location: 'Australia', type: 'Full-Time', salary: '$650/hr', tags: ['Figma', 'Sketch', 'XD'], color: '#F59E0B', category: 'design', remote: false },
-  { id: 6, title: 'Marketing Manager', company: 'BrandAmp', location: 'Remote', type: 'Remote', salary: '$120K/yr', tags: ['SEO', 'Analytics', 'Ads'], color: '#059669', category: 'marketing', remote: true },
-  { id: 7, title: 'Finance Analyst', company: 'Goldman Sachs', location: 'New York', type: 'Full-Time', salary: '$140K/yr', tags: ['Excel', 'CFA', 'SAP'], color: '#1E40AF', category: 'finance', remote: false },
-  { id: 8, title: 'HR Business Partner', company: 'Spotify', location: 'Sweden', type: 'Full-Time', salary: '$90K/yr', tags: ['HR', 'Recruiting', 'HRIS'], color: '#1DB954', category: 'hr', remote: false },
-  { id: 9, title: 'Content Strategist', company: 'HubSpot', location: 'Remote', type: 'Remote', salary: '$80K/yr', tags: ['Writing', 'SEO', 'CMS'], color: '#FF7A59', category: 'marketing', remote: true },
-  { id: 10, title: 'Product Manager', company: 'Airbnb', location: 'San Francisco', type: 'Full-Time', salary: '$160K/yr', tags: ['Agile', 'Jira', 'Analytics'], color: '#FF5A5F', category: 'management', remote: false },
-  { id: 11, title: 'Data Scientist', company: 'OpenAI', location: 'Remote', type: 'Remote', salary: '$180K/yr', tags: ['Python', 'ML', 'TensorFlow'], color: '#10A37F', category: 'software', remote: true },
-  { id: 12, title: 'DevOps Engineer', company: 'Microsoft', location: 'Redmond', type: 'Full-Time', salary: '$150K/yr', tags: ['Azure', 'K8s', 'CI/CD'], color: '#0078D4', category: 'software', remote: false },
+  { id: 1, title: 'Lead Quality Control QA', company: 'Ashford', location: 'France', type: 'Full-Time', salary: '$500/hr', tags: ['App', 'Figma', 'Java'], color: '#EF4444', category: 'software', remote: false, image: leadQualityControlImage },
+  { id: 2, title: 'React Native Web Developer', company: 'Percepta', location: 'Germany', type: 'Full-Time', salary: '$800/hr', tags: ['React', 'Node.js', 'Figma'], color: '#3B82F6', category: 'software', remote: false, image: reactNativeImage },
+  { id: 3, title: 'Senior System Engineer', company: 'Tesla', location: 'Denmark', type: 'Temporary', salary: '$600/hr', tags: ['AWS', 'Docker', 'Linux'], color: '#E31937', category: 'software', remote: false, image: systemEngineerImage },
+  { id: 4, title: 'Full Stack Engineer', company: 'Bing Search', location: 'New York, USA', type: 'Internship', salary: '$800/hr', tags: ['Figma', 'Python', 'SQL'], color: '#8B5CF6', category: 'software', remote: false, image: fullStackDeveloperImage },
+  { id: 5, title: 'UI/UX Designer Fulltime', company: 'Exela Movers', location: 'Australia', type: 'Full-Time', salary: '$650/hr', tags: ['Figma', 'Sketch', 'XD'], color: '#F59E0B', category: 'design', remote: false, image: uiUxDesignerImage },
+  { id: 6, title: 'Marketing Manager', company: 'BrandAmp', location: 'Remote', type: 'Remote', salary: '$120K/yr', tags: ['SEO', 'Analytics', 'Ads'], color: '#059669', category: 'marketing', remote: true, image: marketingSalesImage },
+  { id: 7, title: 'Finance Analyst', company: 'Goldman Sachs', location: 'New York', type: 'Full-Time', salary: '$140K/yr', tags: ['Excel', 'CFA', 'SAP'], color: '#1E40AF', category: 'finance', remote: false, image: financeAnalystImage },
+  { id: 8, title: 'HR Business Partner', company: 'Spotify', location: 'Sweden', type: 'Full-Time', salary: '$90K/yr', tags: ['HR', 'Recruiting', 'HRIS'], color: '#1DB954', category: 'hr', remote: false, image: hrBusinessPartnerImage },
+  { id: 9, title: 'Content Strategist', company: 'HubSpot', location: 'Remote', type: 'Remote', salary: '$80K/yr', tags: ['Writing', 'SEO', 'CMS'], color: '#FF7A59', category: 'marketing', remote: true, image: contentStrategistImage },
+  { id: 10, title: 'Product Manager', company: 'Airbnb', location: 'San Francisco', type: 'Full-Time', salary: '$160K/yr', tags: ['Agile', 'Jira', 'Analytics'], color: '#FF5A5F', category: 'management', remote: false, image: managementImage },
+  { id: 11, title: 'Data Scientist', company: 'OpenAI', location: 'Remote', type: 'Remote', salary: '$180K/yr', tags: ['Python', 'ML', 'TensorFlow'], color: '#10A37F', category: 'software', remote: true, image: softwareImage },
+  { id: 12, title: 'DevOps Engineer', company: 'Microsoft', location: 'Redmond', type: 'Full-Time', salary: '$150K/yr', tags: ['Azure', 'K8s', 'CI/CD'], color: '#0078D4', category: 'software', remote: false, image: engineeringImage },
 ];
 
 export const LANDING_JOBS = [

@@ -192,10 +192,17 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
               <div className="jobie-jobs-grid">
                 {filteredJobs.map(j => (
                   <div key={j.id} className="jobie-job-card" onClick={() => openJobModal(j)}>
-                    <div className="jjc-header">
-                      <div className="jjc-logo" style={{ background: j.color }}>{j.company[0]}</div>
-                      <div className={`jjc-bookmark${savedJobs.find(s => s.id === j.id) ? ' saved' : ''}`} onClick={e => { e.stopPropagation(); onSaveJob(j); }}>🔖</div>
-                    </div>
+                    {j.image ? (
+                      <div className="jjc-media">
+                        <img src={j.image} alt={`${j.title} role`} />
+                        <div className={`jjc-bookmark jjc-bookmark-media${savedJobs.find(s => s.id === j.id) ? ' saved' : ''}`} onClick={e => { e.stopPropagation(); onSaveJob(j); }}>🔖</div>
+                      </div>
+                    ) : (
+                      <div className="jjc-header">
+                        <div className="jjc-logo" style={{ background: j.color }}>{j.company[0]}</div>
+                        <div className={`jjc-bookmark${savedJobs.find(s => s.id === j.id) ? ' saved' : ''}`} onClick={e => { e.stopPropagation(); onSaveJob(j); }}>🔖</div>
+                      </div>
+                    )}
                     <div className="jjc-title">{j.title}</div>
                     <div className="jjc-company">🏢 {j.company} &nbsp;·&nbsp; 📍 {j.location}</div>
                     <div className="jjc-tags">
@@ -222,10 +229,17 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
                 <div className="jobie-jobs-grid">
                   {savedJobs.map(j => (
                     <div key={j.id} className="jobie-job-card">
-                      <div className="jjc-header">
-                        <div className="jjc-logo" style={{ background: j.color || '#6454F0' }}>{(j.company || 'C')[0]}</div>
-                        <div className="jjc-bookmark saved" onClick={() => { onRemoveSaved(j.id); toast(`"${j.title}" removed from saved.`, 'info'); }}>🔖</div>
-                      </div>
+                      {j.image ? (
+                        <div className="jjc-media">
+                          <img src={j.image} alt={`${j.title} role`} />
+                          <div className="jjc-bookmark jjc-bookmark-media saved" onClick={() => { onRemoveSaved(j.id); toast(`"${j.title}" removed from saved.`, 'info'); }}>🔖</div>
+                        </div>
+                      ) : (
+                        <div className="jjc-header">
+                          <div className="jjc-logo" style={{ background: j.color || '#6454F0' }}>{(j.company || 'C')[0]}</div>
+                          <div className="jjc-bookmark saved" onClick={() => { onRemoveSaved(j.id); toast(`"${j.title}" removed from saved.`, 'info'); }}>🔖</div>
+                        </div>
+                      )}
                       <div className="jjc-title">{j.title}</div>
                       <div className="jjc-company">🏢 {j.company} &nbsp;·&nbsp; 📍 {j.location || ''}</div>
                       <div className="jjc-tags">
