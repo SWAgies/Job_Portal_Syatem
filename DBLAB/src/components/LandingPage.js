@@ -120,8 +120,9 @@ export default function LandingPage({ onOpenAuth }) {
         </div>
         <div className="jb-cat-grid">
           {CATEGORIES.map((c, i) => (
-            <div className="jb-cat-card" key={i} onClick={() => onOpenAuth()}>
-              <div className="jb-cat-icon" style={{ background: c.bg }}>{c.icon}</div>
+            <div className={`jb-cat-card${c.image ? ' has-cover-image' : ''}`} key={i} onClick={() => onOpenAuth()}>
+              {c.image && <img className="jb-cat-cover-img" src={c.image} alt={`${c.name} category`} />}
+              {!c.image && <div className="jb-cat-icon" style={{ background: c.bg }}>{c.icon}</div>}
               <div className="jb-cat-text"><h4>{c.name}</h4><p>{c.count} Jobs Available</p></div>
             </div>
           ))}

@@ -1,3 +1,4 @@
+import creativeWritingImage from './assets/categories/creative-writing.avif';
 import contentStrategistImage from './assets/job-of-day/content-strategist.avif';
 import financeAnalystImage from './assets/job-of-day/finance-analyst.jpg';
 import fullStackDeveloperImage from './assets/job-of-day/full-stack-developer.jpg';
@@ -60,7 +61,7 @@ export const MESSAGES = [
 
 export const CATEGORIES = [
   { icon: '🛒', name: 'Retail & Product', count: 3, bg: '#FFF0EA' },
-  { icon: '✏️', name: 'Content Writer', count: 8, bg: '#EEF5FF' },
+  { image: creativeWritingImage, name: 'Content Writer', count: 8, bg: '#EEF5FF' },
   { icon: '👥', name: 'Human Resource', count: 3, bg: '#F0FDF4' },
   { icon: '🔬', name: 'Market Research', count: 4, bg: '#FEF9EE' },
   { icon: '🏪', name: 'Retail & Product', count: 4, bg: '#FFF0EA' },

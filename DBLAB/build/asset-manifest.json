@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.f5888f5c.css",
-    "main.js": "/static/js/main.710e30aa.js",
+    "main.css": "/static/css/main.de3e2d11.css",
+    "main.js": "/static/js/main.eac9b55c.js",
     "static/media/full-stack-developer.jpg": "/static/media/full-stack-developer.f6a26b0a951f02f65161.jpg",
     "static/media/ui-ux-designer.jpg": "/static/media/ui-ux-designer.874b92e3c910d03ec3ac.jpg",
     "static/media/communication-2.jpg": "/static/media/communication-2.ac3fe76dcf8001ff00ea.jpg",
@@ -11,13 +11,14 @@
     "static/media/finance-analyst.jpg": "/static/media/finance-analyst.e2abc4579c969acfd8e2.jpg",
     "static/media/react-native.png": "/static/media/react-native.e5fc3a9aa8b9686924c2.png",
     "static/media/lead-quality-control.webp": "/static/media/lead-quality-control.4f64f87055ded42e9df7.webp",
+    "static/media/creative-writing.avif": "/static/media/creative-writing.c0f5100b39df47b76cbb.avif",
     "static/media/hr-business-partner.webp": "/static/media/hr-business-partner.864e73ed88c7bc84bb0d.webp",
     "index.html": "/index.html",
-    "main.f5888f5c.css.map": "/static/css/main.f5888f5c.css.map",
-    "main.710e30aa.js.map": "/static/js/main.710e30aa.js.map"
+    "main.de3e2d11.css.map": "/static/css/main.de3e2d11.css.map",
+    "main.eac9b55c.js.map": "/static/js/main.eac9b55c.js.map"
   },
   "entrypoints": [
-    "static/css/main.f5888f5c.css",
-    "static/js/main.710e30aa.js"
+    "static/css/main.de3e2d11.css",
+    "static/js/main.eac9b55c.js"
   ]
 }
