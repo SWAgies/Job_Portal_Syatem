@@ -147,6 +147,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
   const [settingsPanel, setSettingsPanel] = useState('profile');
   const [msgActive, setMsgActive] = useState(0);
   const [msgInput, setMsgInput] = useState('');
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [chatHistory, setChatHistory] = useState([
     { type: 'recv', text: "Hi! We reviewed your application and would like to schedule an interview. Are you available this week?", time: '10:30 AM' },
     { type: 'sent', text: "That sounds great! I'm available Tuesday or Thursday afternoon.", time: '10:45 AM' },
@@ -157,6 +158,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
   const [newPass, setNewPass] = useState('');
   const [confPass, setConfPass] = useState('');
 
+  const displayName = user.fname || 'Guest';
   const initials = (user.fname?.[0] || 'G') + (user.lname?.[0] || '');
   const sectionTitles = { home: 'Home', find: 'Find a Job', saved: 'Saved Jobs', applications: 'My Applications', messages: 'Messages', recruiters: 'Recruiters', candidates: 'Candidates', blog: 'Blog', news: 'News', settings: 'Settings' };
 
@@ -231,10 +233,18 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
           <div className="jobie-sidebar-user">
             <div className="jobie-sidebar-avatar">{initials}</div>
             <div>
-              <div className="jobie-sidebar-uname">{user.fname} {user.lname || ''}</div>
+              <div className="jobie-sidebar-uname">{displayName} {user.lname || ''}</div>
               <div className="jobie-sidebar-role">{user.role === 'recruiter' ? 'Recruiter' : 'Job Seeker'}</div>
             </div>
           </div>
+          <button className="jobie-sidebar-signout" onClick={onSignOut}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5" />
+              <path d="M15 12H3" />
+              <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" />
+            </svg>
+            Sign Out
+          </button>
         </div>
       </div>
 
@@ -249,12 +259,29 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
               <input placeholder="Search jobs..." value={topSearch} onChange={e => setTopSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && doJobSearch()} />
             </div>
             <div className="topbar-icon-btn" onClick={() => toast('No new notifications', 'info')}>🔔<span className="topbar-dot" /></div>
-            <div className="topbar-user">
-              <div className="topbar-avatar">{initials}</div>
-              <div className="topbar-user-info">
-                <div className="name">{user.fname}</div>
-                <div className="role">{user.role === 'recruiter' ? 'Recruiter' : 'Job Seeker'}</div>
-              </div>
+            <div className="topbar-user-wrap">
+              <button className={`topbar-user${accountMenuOpen ? ' open' : ''}`} onClick={() => setAccountMenuOpen(v => !v)}>
+                <span className="topbar-avatar">{initials}</span>
+                <span className="topbar-user-info">
+                  <span className="name">{displayName}</span>
+                  <span className="role">{user.role === 'recruiter' ? 'Recruiter' : 'Job Seeker'}</span>
+                </span>
+                <svg className="topbar-user-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              {accountMenuOpen && (
+                <div className="topbar-account-menu">
+                  <button onClick={onSignOut}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M10 17l5-5-5-5" />
+                      <path d="M15 12H3" />
+                      <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" />
+                    </svg>
+                    Sign Out
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -273,7 +300,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
               >
                 <div className="welcome-banner-content">
                   <div className="welcome-slide-bar" aria-hidden="true" />
-                  <h2>Welcome back, {user.fname}!</h2>
+                  <h2>Welcome back, {displayName}!</h2>
                   <p>You have {applications.length} active applications. Keep applying to increase your chances!</p>
                 </div>
               </div>

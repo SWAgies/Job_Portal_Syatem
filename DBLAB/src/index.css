@@ -284,6 +284,9 @@ body { font-family: 'Mulish', sans-serif; background: #f5f5f5; color: #1a1a2e; }
 .jobie-sidebar-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--dash-primary-soft); color: var(--dash-primary); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
 .jobie-sidebar-uname { font-size: 13px; font-weight: 800; color: var(--dash-text); }
 .jobie-sidebar-role { font-size: 11px; color: var(--dash-muted); }
+.jobie-sidebar-signout { width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--dash-line); border-radius: 9px; background: #fff; color: #4B5563; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; transition: all .16s; }
+.jobie-sidebar-signout svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.jobie-sidebar-signout:hover { color: #B42318; border-color: rgba(180,35,24,.24); background: #FFF7F7; box-shadow: 0 8px 18px rgba(180,35,24,.08); }
 .jobie-main { margin-left: 220px; flex: 1; display: flex; flex-direction: column; }
 .jobie-topbar { background: rgba(255,255,255,.96); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--dash-line); position: sticky; top: 0; z-index: 40; backdrop-filter: blur(10px); }
 .jobie-page-title { font-family: 'Jost', sans-serif; font-size: 18px; font-weight: 800; color: var(--dash-text); }
@@ -292,10 +295,19 @@ body { font-family: 'Mulish', sans-serif; background: #f5f5f5; color: #1a1a2e; }
 .jobie-search-top input { border: none; outline: none; background: transparent; font-family: 'Mulish', sans-serif; font-size: 13px; color: #18191C; width: 200px; }
 .topbar-icon-btn { width: 38px; height: 38px; border-radius: 8px; background: #fff; border: 1px solid var(--dash-line); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; font-size: 17px; }
 .topbar-dot { position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: #F04438; border: 1.5px solid #fff; }
-.topbar-user { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.topbar-user-wrap { position: relative; }
+.topbar-user { display: flex; align-items: center; gap: 10px; cursor: pointer; border: 1px solid transparent; background: transparent; border-radius: 10px; padding: 5px 8px 5px 5px; font-family: 'Mulish', sans-serif; transition: all .16s; }
+.topbar-user:hover, .topbar-user.open { background: #F8FAFC; border-color: var(--dash-line); }
 .topbar-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--dash-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+.topbar-user-info { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
 .topbar-user-info .name { font-size: 13px; font-weight: 700; color: #18191C; }
 .topbar-user-info .role { font-size: 11px; color: #767F8C; }
+.topbar-user-chevron { width: 15px; height: 15px; fill: none; stroke: #667085; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .16s; }
+.topbar-user.open .topbar-user-chevron { transform: rotate(180deg); }
+.topbar-account-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 170px; background: #fff; border: 1px solid var(--dash-line); border-radius: 10px; padding: 6px; box-shadow: 0 18px 36px rgba(15,23,42,.12); z-index: 80; }
+.topbar-account-menu button { width: 100%; border: none; background: transparent; border-radius: 8px; padding: 10px 11px; color: #4B5563; display: flex; align-items: center; gap: 9px; font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; text-align: left; }
+.topbar-account-menu button:hover { background: #FFF7F7; color: #B42318; }
+.topbar-account-menu svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .jobie-content { flex: 1; padding: 28px; overflow-y: auto; }
 .jobie-content-messages { padding: 0; overflow: hidden; }
 .dash-section { display: none; }
