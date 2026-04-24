@@ -1,0 +1,21 @@
+{
+  "files": {
+    "main.css": "/static/css/main.34e8f71b.css",
+    "main.js": "/static/js/main.b3098bb6.js",
+    "static/media/full-stack-developer.jpg": "/static/media/full-stack-developer.f6a26b0a951f02f65161.jpg",
+    "static/media/ui-ux-designer.jpg": "/static/media/ui-ux-designer.874b92e3c910d03ec3ac.jpg",
+    "static/media/system-engineer.jpg": "/static/media/system-engineer.26d9e4ebf2171aa70b71.jpg",
+    "static/media/content-strategist.avif": "/static/media/content-strategist.eb78b1c1c7145bf41f47.avif",
+    "static/media/finance-analyst.jpg": "/static/media/finance-analyst.e2abc4579c969acfd8e2.jpg",
+    "static/media/react-native.png": "/static/media/react-native.e5fc3a9aa8b9686924c2.png",
+    "static/media/lead-quality-control.webp": "/static/media/lead-quality-control.4f64f87055ded42e9df7.webp",
+    "static/media/hr-business-partner.webp": "/static/media/hr-business-partner.864e73ed88c7bc84bb0d.webp",
+    "index.html": "/index.html",
+    "main.34e8f71b.css.map": "/static/css/main.34e8f71b.css.map",
+    "main.b3098bb6.js.map": "/static/js/main.b3098bb6.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.34e8f71b.css",
+    "static/js/main.b3098bb6.js"
+  ]
+}
