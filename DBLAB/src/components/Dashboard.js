@@ -260,7 +260,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
         </div>
 
         {/* CONTENT */}
-        <div className="jobie-content">
+        <div className={`jobie-content${section === 'messages' ? ' jobie-content-messages' : ''}`}>
 
           {/* HOME */}
           {section === 'home' && (
