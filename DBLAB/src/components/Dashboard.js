@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { JOBS_DATA, RECRUITERS, CANDIDATES, MESSAGES } from '../data';
 import { toast } from './Toast';
 import ApplyModal from './ApplyModal';
@@ -148,6 +148,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
   const [msgActive, setMsgActive] = useState(0);
   const [msgInput, setMsgInput] = useState('');
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef(null);
   const [chatHistory, setChatHistory] = useState([
     { type: 'recv', text: "Hi! We reviewed your application and would like to schedule an interview. Are you available this week?", time: '10:30 AM' },
     { type: 'sent', text: "That sounds great! I'm available Tuesday or Thursday afternoon.", time: '10:45 AM' },
@@ -161,6 +162,17 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
   const displayName = user.fname || 'Guest';
   const initials = (user.fname?.[0] || 'G') + (user.lname?.[0] || '');
   const sectionTitles = { home: 'Home', find: 'Find a Job', saved: 'Saved Jobs', applications: 'My Applications', messages: 'Messages', recruiters: 'Recruiters', candidates: 'Candidates', blog: 'Blog', news: 'News', settings: 'Settings' };
+
+  useEffect(() => {
+    function closeAccountMenu(event) {
+      if (!accountMenuRef.current?.contains(event.target)) {
+        setAccountMenuOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', closeAccountMenu);
+    return () => document.removeEventListener('mousedown', closeAccountMenu);
+  }, []);
 
   function doJobSearch() {
     const kw = (jobKw || topSearch).toLowerCase();
@@ -259,7 +271,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
               <input placeholder="Search jobs..." value={topSearch} onChange={e => setTopSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && doJobSearch()} />
             </div>
             <div className="topbar-icon-btn" onClick={() => toast('No new notifications', 'info')}>🔔<span className="topbar-dot" /></div>
-            <div className="topbar-user-wrap">
+            <div className="topbar-user-wrap" ref={accountMenuRef}>
               <button className={`topbar-user${accountMenuOpen ? ' open' : ''}`} onClick={() => setAccountMenuOpen(v => !v)}>
                 <span className="topbar-avatar">{initials}</span>
                 <span className="topbar-user-info">
