@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { LANDING_JOBS, CATEGORIES } from '../data';
 import { toast } from './Toast';
+import jobBoxIcon from '../assets/brand/jobbox-icon.jpg';
 import communicationOneImage from '../assets/hero/communication-1.webp';
 import communicationTwoImage from '../assets/hero/communication-2.jpg';
 
@@ -40,6 +41,7 @@ export default function LandingPage({ onOpenAuth }) {
       {/* NAV */}
       <nav className="jb-nav">
         <div className="jb-logo">
+          <img className="brand-logo-img jb-brand-logo-img" src={jobBoxIcon} alt="JobBox" />
           <div className="jb-logo-icon">💼</div>JobBox
         </div>
         <div className="jb-nav-links">
@@ -200,6 +202,7 @@ export default function LandingPage({ onOpenAuth }) {
       <footer className="jb-footer">
         <div className="jb-footer-grid">
           <div className="jb-footer-brand">
+            <div className="footer-logo-with-image"><img className="brand-logo-img footer-brand-logo-img" src={jobBoxIcon} alt="JobBox" />JobBox</div>
             <div className="logo">💼 JobBox</div>
             <p>The world's leading job platform connecting talent with opportunity. Over 3 million job seekers find their perfect role every month.</p>
           </div>

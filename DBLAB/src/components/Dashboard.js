@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { JOBS_DATA, RECRUITERS, CANDIDATES, MESSAGES } from '../data';
 import { toast } from './Toast';
 import ApplyModal from './ApplyModal';
+import jobBoxIcon from '../assets/brand/jobbox-icon.jpg';
 
 export default function Dashboard({ user, onSignOut, onApply, savedJobs, applications, onSaveJob, onRemoveSaved }) {
   const [section, setSection] = useState('home');
@@ -82,6 +83,7 @@ export default function Dashboard({ user, onSignOut, onApply, savedJobs, applica
       {/* SIDEBAR */}
       <div className="jobie-sidebar">
         <div className="jobie-logo" onClick={onSignOut}>
+          <img className="brand-logo-img jobie-brand-logo-img" src={jobBoxIcon} alt="JobBox" />
           <div className="jobie-logo-box">💼</div>
           <span className="jobie-logo-text">JobBox</span>
         </div>

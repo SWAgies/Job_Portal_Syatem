@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import jobBoxIcon from '../assets/brand/jobbox-icon.jpg';
 import { toast } from './Toast';
 
 export default function AuthModal({ open, tab, onClose, onLogin }) {
@@ -44,6 +45,7 @@ export default function AuthModal({ open, tab, onClose, onLogin }) {
       <div className="auth-card">
         <button className="auth-close" onClick={onClose}>✕</button>
         <div className="auth-logo">
+          <img className="brand-logo-img auth-brand-logo-img" src={jobBoxIcon} alt="JobBox" />
           <div className="auth-logo-box">💼</div>
           JobBox
         </div>
