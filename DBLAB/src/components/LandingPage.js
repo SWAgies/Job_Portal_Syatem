@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { LANDING_JOBS, CATEGORIES } from '../data';
 import { toast } from './Toast';
+import communicationOneImage from '../assets/hero/communication-1.webp';
+import communicationTwoImage from '../assets/hero/communication-2.jpg';
 
 export default function LandingPage({ onOpenAuth }) {
   const [cat, setCat] = useState('');
@@ -85,8 +87,12 @@ export default function LandingPage({ onOpenAuth }) {
             </div>
           </div>
           <div className="jb-hero-right">
-            <div className="hero-img-main">👔</div>
-            <div className="hero-img-2">💼</div>
+            <div className="hero-img-main">
+              <img src={communicationOneImage} alt="Professional communication" />
+            </div>
+            <div className="hero-img-2">
+              <img src={communicationTwoImage} alt="Team communication" />
+            </div>
             <div className="hero-dot-grid">
               {Array(24).fill(0).map((_, i) => <span key={i} />)}
             </div>
