@@ -1,4 +1,12 @@
 import creativeWritingImage from './assets/categories/creative-writing.avif';
+import engineeringImage from './assets/categories/engineering.jpg';
+import financeCategoryImage from './assets/categories/finance.webp';
+import humanResourceImage from './assets/categories/human-resource.webp';
+import managementImage from './assets/categories/management.gif';
+import marketResearchImage from './assets/categories/market-research.jpg';
+import marketingSalesImage from './assets/categories/marketing-sales.jpg';
+import retailProductImage from './assets/categories/retail-product.jpg';
+import softwareImage from './assets/categories/software.webp';
 import contentStrategistImage from './assets/job-of-day/content-strategist.avif';
 import financeAnalystImage from './assets/job-of-day/finance-analyst.jpg';
 import fullStackDeveloperImage from './assets/job-of-day/full-stack-developer.jpg';
@@ -59,7 +67,7 @@ export const MESSAGES = [
   { name: 'Priya @ Meta', email: 'priya@meta.com', subject: 'Exciting Opportunity', preview: 'We have a role that might be...', time: 'Yesterday', color: '#0866FF' },
 ];
 
-export const CATEGORIES = [
+const RAW_CATEGORIES = [
   { icon: '🛒', name: 'Retail & Product', count: 3, bg: '#FFF0EA' },
   { image: creativeWritingImage, name: 'Content Writer', count: 8, bg: '#EEF5FF' },
   { icon: '👥', name: 'Human Resource', count: 3, bg: '#F0FDF4' },
@@ -71,3 +79,20 @@ export const CATEGORIES = [
   { icon: '📣', name: 'Marketing & Sale', count: 4, bg: '#FDF4FF' },
   { icon: '⚙️', name: 'Engineering', count: 4, bg: '#EEF5FF' },
 ];
+
+const CATEGORY_IMAGES = {
+  'Retail & Product': retailProductImage,
+  'Content Writer': creativeWritingImage,
+  'Human Resource': humanResourceImage,
+  'Market Research': marketResearchImage,
+  Software: softwareImage,
+  Finance: financeCategoryImage,
+  Management: managementImage,
+  'Marketing & Sale': marketingSalesImage,
+  Engineering: engineeringImage,
+};
+
+export const CATEGORIES = RAW_CATEGORIES.map(category => ({
+  ...category,
+  image: CATEGORY_IMAGES[category.name],
+}));
